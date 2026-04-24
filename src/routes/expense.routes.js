@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import { getExpenses, addExpense, deleteExpense, getSummary } from '../controllers/expense.controller.js';
+import { protect } from '../middleware/auth.middleware.js';
+const router = Router();
+router.use(protect);
+router.get('/', getExpenses);
+router.post('/', addExpense);
+router.delete('/:id', deleteExpense);
+router.get('/summary', getSummary);
+export default router;
